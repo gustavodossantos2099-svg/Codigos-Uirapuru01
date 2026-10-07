@@ -1,0 +1,136 @@
+@import url('https://fonts.googleapis.com/css2?family=Lobster&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Roboto:wdth,wght@90,700&display=swap');
+*{
+    box-sizing: border-box;
+}
+
+body{
+    margin: 0;
+    background-color:#010103;
+   
+}
+
+.navbar{
+    display: flex;
+    flex-flow: row wrap;
+    /* background-color: rgb(42, 182, 224); */
+    justify-content: center;
+    align-items: center;
+    
+}
+
+.logo{
+    flex: 20%;
+    margin-left: 10%;
+    /* border: solid 1px black; */
+    text-align: left;
+       font-family: "Lobster", sans-serif;
+  color: white ;
+  font-size: 25px;
+}
+
+.menu{
+    flex: 70%;
+    /* border: solid black 1px; */
+    text-align: right;
+    padding: 20px;
+}
+
+.menu a{
+    color: white;
+    text-decoration: none;
+    font-size: 20px;
+    padding: 20px 16px;
+
+}
+
+.menu a:hover{
+    color: #002b9e;
+    border-top:  4px solid #180f4a ;
+
+}
+
+#botao{
+    background-color: #180f4a;
+    padding: 10px 25px;
+    color: white;
+    border-radius: 5px;
+    margin-right: 10px;
+    margin-left: 5px;
+}
+
+#botao:hover{
+    border:none;
+    background: #002b9e;
+}
+
+.header{
+    display: flex;
+    flex-flow: row wrap;
+   justify-content: center;
+   align-items: center;
+  
+
+}
+
+.headline{
+    flex: 40%;
+    margin-left: 10%;
+    /* border: solid 1px black; */
+}
+
+.headline h2{
+    font-weight: 900;
+    font-size: 20px;
+    color: #180f4a;
+ font-family: "Roboto", sans-serif;
+  font-optical-sizing: auto;
+  font-weight: 700;
+  padding: 0;
+  margin: 0;
+}
+
+.headline p{
+    color: gray;
+
+}
+
+.Acesso-btn{
+    display: inline-block;
+    background: white;
+    padding: 20px;
+    color: black;
+    text-transform: uppercase;
+    border-radius: 5px;
+    text-decoration: none;
+
+}
+
+.Acesso-btn:hover{
+    background:#002b9e;
+}
+
+.img-headline{
+    margin-right: 10%;
+    flex:40%;
+    text-align: center;
+
+}
+
+section{
+    display: inline-block;
+    margin-top: 80px;
+    border:  1px solid white;
+    margin-left: 5%;
+    margin-right: 5%;
+    height: 400px;
+    color: white;
+
+}
+
+section h2{
+    width: 100%;
+    font-size:50px;
+    margin: 0;
+    font-family: "Lobster", sans-serif;
+}
