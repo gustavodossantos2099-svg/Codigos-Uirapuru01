@@ -9,3 +9,13 @@ registerBtn.addEventListener('click', () => {
 loginBtn.addEventListener('click', () => {
     container.classList.remove("active");
 });
+
+
+const formularioCadastro = document.getElementById("form-cadastro");
+const mensagemCadastro = document.getElementById("mensagem-cadastro");
+
+formularioCadastro.addEventListener("submit", (evento) => {
+    evento.preventDefault();
+    mensagemCadastro.textContent = "Cadastro preenchido com sucesso!";
+    formularioCadastro.reset();
+});
