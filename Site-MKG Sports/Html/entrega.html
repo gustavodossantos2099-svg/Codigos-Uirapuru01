@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MKG Sports |Entrega</title>
+  <link rel="stylesheet" href="/CSS/carrinho.css">
+  <link rel="stylesheet" href="/CSS/entrega.css">
+</head>
+<body>
+
+  <header>
+    <div class="logo">MKG Sports</div>
+    <div class="etapas">
+      <span>Carrinho</span>
+      <span class="ativa">Entrega</span>
+      <span>Pagamento</span>
+      <span>Confirmação</span>
+    </div>
+    <div> Ambiente 100% Seguro</div>
+  </header>
+
+  <main>
+    <section class="esquerda">
+
+      <div class="cartao">
+        <h2>Endereço de entrega</h2>
+        <form class="form">
+          <div class="campo-form">
+            <label for="cep">CEP</label>
+            <input id="cep" type="text" placeholder="00000-000">
+          </div>
+          <div class="campo-form grande">
+            <label for="rua">Endereço</label>
+            <input id="rua" type="text" placeholder="Rua, avenida...">
+          </div>
+          <div class="campo-form pequeno">
+            <label for="numero">Número</label>
+            <input id="numero" type="text" placeholder="Nº">
+          </div>
+          <div class="campo-form">
+            <label for="complemento">Complemento</label>
+            <input id="complemento" type="text" placeholder="Apto, bloco...">
+          </div>
+          <div class="campo-form">
+            <label for="bairro">Bairro</label>
+            <input id="bairro" type="text" placeholder="Bairro">
+          </div>
+          <div class="campo-form grande">
+            <label for="cidade">Cidade</label>
+            <input id="cidade" type="text" placeholder="Cidade">
+          </div>
+          <div class="campo-form pequeno">
+            <label for="uf">Estado</label>
+            <input id="uf" type="text" placeholder="UF">
+          </div>
+        </form>
+      </div>
+
+      <div class="cartao">
+        <h2>Opções de entrega</h2>
+
+        <label class="opcao">
+          <input type="radio" name="frete" checked>
+          <span class="texto"><strong>Econômica</strong><br><small>Entrega em 7 a 10 dias úteis</small></span>
+          <span class="valor">R$ 19,90</span>
+        </label>
+
+        <label class="opcao">
+          <input type="radio" name="frete">
+          <span class="texto"><strong>Expressa</strong><br><small>Entrega em 2 a 4 dias úteis</small></span>
+          <span class="valor">R$ 39,90</span>
+        </label>
+
+        <label class="opcao">
+          <input type="radio" name="frete">
+          <span class="texto"><strong>Retirar na loja</strong><br><small>Disponível em 1 dia útil</small></span>
+          <span class="valor gratis">Grátis</span>
+        </label>
+      </div>
+
+    </section>
+
+    <aside class="direita">
+      <div class="resumo">
+        <h2>Resumo do pedido</h2>
+
+        <div class="mini-produto">
+          <div class="foto"></div>
+          <div>
+            <p><strong>Blusão Nike Sportswear</strong></p>
+            <p class="cinza">Tamanho: G · Cor: vermelho</p>
+            <p class="cinza">Qtd: 1</p>
+          </div>
+        </div>
+
+        <div class="linha"><span>Produtos</span><span>R$ 799,99</span></div>
+        <div class="linha"><span>Frete</span><span>R$ 19,90</span></div>
+        <div class="linha desconto"><span>Desconto no Pix</span><span>-R$ 40,00</span></div>
+        <div class="linha total"><span>Total</span><span>R$ 779,89 no Pix</span></div>
+
+        <button class="continuar">Continuar para pagamento</button>
+      </div>
+      <a class="buscar" href="carrinho.html">Voltar ao carrinho</a>
+    </aside>
+  </main>
+
+</body>
+</html>

@@ -1,0 +1,44 @@
+
+
+.cartao {
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  padding: 20px;
+  margin-bottom: 20px;
+}
+
+.cartao h2 { font-size: 18px; margin-bottom: 12px; }
+
+.form { display: flex; flex-wrap: wrap; gap: 12px; }
+.form .campo-form { display: flex; flex-direction: column; flex: 1 1 200px; }
+.form .campo-form.pequeno { flex: 0 1 120px; }
+.form .campo-form.grande { flex: 2 1 300px; }
+
+.form label { margin: 0 0 6px; font-size: 13px; }
+.form input {
+  padding: 12px;
+  border: 1px solid #111;
+  border-radius: 6px;
+}
+
+.opcao {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  padding: 14px;
+  margin-bottom: 12px;
+  cursor: pointer;
+}
+.opcao:has(input:checked) { border: 2px solid #7e22ce; background: #f5eefe; }
+.opcao input { accent-color: #7e22ce; }
+.opcao .texto { flex: 1; }
+.opcao .texto small { color: #555; }
+.opcao .valor { font-weight: bold; }
+.opcao .gratis { color: #7e22ce; }
+
+.mini-produto { display: flex; gap: 12px; margin-bottom: 12px; }
+.mini-produto .foto { width: 60px; height: 60px; border-radius: 6px; background: #7e22ce; }
+.mini-produto p { font-size: 13px; margin: 2px 0; }
+.mini-produto .cinza { color: #555; }

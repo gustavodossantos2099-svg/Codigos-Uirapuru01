@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MKG Sports | Carrinho</title>
+  <link rel="stylesheet" href="/CSS/carrinho.css">
+
+  <style>
+    .continuar[hidden] {
+      display: none;
+    }
+  </style>
+</head>
+
+<body>
+  <header>
+    <div class="logo">MKG Sports</div>
+    <div class="etapas">
+      <span class="ativa">Carrinho</span>
+      <span>Entrega</span>
+      <span>Pagamento</span>
+      <span>Confirmação</span>
+    </div>
+    <div>Ambiente 100% Seguro</div>
+  </header>
+
+  <main>
+    <section class="esquerda">
+      <div id="itens-carrinho"></div>
+
+      <template id="modelo-produto">
+        <div class="produto">
+          <div class="info">
+            <p><strong data-nome></strong></p>
+            <p>Vendido e Entregue por: <strong>MKG Sports</strong></p>
+            <label>
+              <input type="checkbox" data-presente>
+              Embalar para presente?
+            </label>
+          </div>
+
+          <div class="preco">
+            <div class="qtd">
+              <button type="button" data-remover aria-label="Remover produto">🗑</button>
+              <span data-quantidade></span>
+              <button type="button" data-adicionar aria-label="Adicionar uma unidade">+</button>
+            </div>
+            <p><strong data-subtotal></strong></p>
+          </div>
+        </div>
+      </template>
+
+      <div class="botoes">
+        <button type="button">Compartilhar carrinho</button>
+        <button type="button">Copiar link</button>
+      </div>
+
+      <label for="cep">Calcule o frete</label>
+      <div class="campo">
+        <input id="cep" type="text" placeholder="Digite o CEP">
+        <button type="button">Calcular</button>
+      </div>
+
+      <label for="cupom">Cupom de desconto</label>
+      <div class="campo">
+        <input id="cupom" type="text" placeholder="Digite o cupom">
+        <button type="button">Adicionar</button>
+      </div>
+    </section>
+
+    <aside class="direita">
+      <div class="cartao">
+        <h2>Resumo do pedido</h2>
+        <div id="resumo-itens"></div>
+
+        <div class="linha">
+          <span>Produtos</span>
+          <span id="resumo-subtotal"></span>
+        </div>
+
+        <div class="linha desconto">
+          <span>Desconto no Pix</span>
+          <span id="resumo-desconto"></span>
+        </div>
+
+        <div class="linha total">
+          <span>Total</span>
+          <span id="resumo-total"></span>
+        </div>
+
+        <a href="entrega.html" class="continuar" hidden>
+          Continuar para entrega
+        </a>
+
+        <a class="buscar" href="sitePW.html">Voltar para o Menu</a>
+      </div>
+    </aside>
+  </main>
+
+  <script>
+    const carrinho = JSON.parse(localStorage.getItem("carrinho") ?? "[]");
+    const lista = document.querySelector("#itens-carrinho");
+    const modelo = document.querySelector("#modelo-produto");
+    const resumoItens = document.querySelector("#resumo-itens");
+    const resumoSubtotal = document.querySelector("#resumo-subtotal");
+    const resumoDesconto = document.querySelector("#resumo-desconto");
+    const resumoTotal = document.querySelector("#resumo-total");
+    const continuar = document.querySelector(".continuar");
+
+    const moeda = new Intl.NumberFormat("pt-BR", {
+      style: "currency",
+      currency: "BRL"
+    });
+
+    function salvarCarrinho() {
+      localStorage.setItem("carrinho", JSON.stringify(carrinho));
+    }
+
+    function mostrarCarrinho() {
+      lista.replaceChildren();
+      resumoItens.replaceChildren();
+
+      let subtotalCentavos = 0;
+
+      carrinho.forEach((item, indice) => {
+        const cartao = modelo.content.cloneNode(true);
+        const valorCentavos = Math.round(item.preco * 100) * item.quantidade;
+        subtotalCentavos += valorCentavos;
+
+        cartao.querySelector("[data-nome]").textContent = item.nome;
+        cartao.querySelector("[data-quantidade]").textContent = item.quantidade;
+        cartao.querySelector("[data-subtotal]").textContent =
+          moeda.format(valorCentavos / 100);
+
+        const presente = cartao.querySelector("[data-presente]");
+        presente.checked = Boolean(item.presente);
+
+        presente.addEventListener("change", () => {
+          item.presente = presente.checked;
+          salvarCarrinho();
+        });
+
+        cartao.querySelector("[data-adicionar]").addEventListener("click", () => {
+          item.quantidade += 1;
+          salvarCarrinho();
+          mostrarCarrinho();
+        });
+
+        cartao.querySelector("[data-remover]").addEventListener("click", () => {
+          carrinho.splice(indice, 1);
+          salvarCarrinho();
+          mostrarCarrinho();
+        });
+
+        lista.append(cartao);
+
+        const linha = document.createElement("p");
+        linha.textContent = `${item.nome} — Qtd: ${item.quantidade}`;
+        resumoItens.append(linha);
+      });
+
+      const descontoCentavos = Math.round(subtotalCentavos * 0.05);
+      const totalCentavos = subtotalCentavos - descontoCentavos;
+
+      resumoSubtotal.textContent = moeda.format(subtotalCentavos / 100);
+      resumoDesconto.textContent = moeda.format(
+        descontoCentavos > 0 ? -descontoCentavos / 100 : 0
+      );
+      resumoTotal.textContent = `${moeda.format(totalCentavos / 100)} no Pix`;
+
+      continuar.hidden = carrinho.length === 0;
+
+      if (carrinho.length === 0) {
+        lista.textContent = "Seu carrinho está vazio.";
+      }
+    }
+
+    mostrarCarrinho();
+  </script>
+</body>
+</html>

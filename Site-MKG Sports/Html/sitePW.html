@@ -32,7 +32,7 @@
 
         <div class="icones">
 
-            <a href="#" class="icone" aria-label="Carrinho">
+            <a href="/Html/carrinho.html" class="icone" aria-label="Carrinho">
                 <i class="bi bi-cart"></i>
             </a>
 
@@ -250,6 +250,33 @@
         </div>
 
     </main>
+
+    <script>
+  document.querySelectorAll(".lista-produtos .produto button").forEach((botao) => {
+    botao.addEventListener("click", () => {
+      const produto = botao.closest(".produto");
+      const nome = produto.querySelector("h3").textContent.trim();
+      const precoTexto = produto.querySelector("p").textContent;
+
+      const preco = Number(
+        precoTexto.replace("R$", "").trim().replace(/\./g, "").replace(",", ".")
+      );
+
+      const id = nome.toLowerCase();
+      const carrinho = JSON.parse(localStorage.getItem("carrinho") ?? "[]");
+      const item = carrinho.find((item) => item.id === id);
+
+      if (item) {
+        item.quantidade += 1;
+      } else {
+        carrinho.push({ id, nome, preco, quantidade: 1 });
+      }
+
+      localStorage.setItem("carrinho", JSON.stringify(carrinho));
+      window.location.href = "/Html/carrinho.html";
+    });
+  });
+</script>
 
 </body>
 </html>
