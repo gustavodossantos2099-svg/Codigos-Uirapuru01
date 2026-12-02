@@ -1,15 +1,15 @@
 !DOCTYPE html>
-<html lang="en">
+<html lang="pt-BR">
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
-    <link rel="stylesheet" href="/CSS/index.css">
+    <link rel="stylesheet" href="../CSS/index.css">
     <title> Tela de Cadastro e Login  | MKG Sports </title>
 </head>
 
-<body>
+<body data-store-url="../../Site-MKG Sports/Html/sitePW.html">
 
     <div class="container" id="container">
         <div class="form-container sign-up">
@@ -30,10 +30,7 @@
         <input type="email" placeholder="Email" autocomplete="email" required>
         <input type="password" placeholder="Senha" autocomplete="new-password" required>
 
-     <button >  
-        <a style="color: #fff;" href="index.html" type="submit">Cadastrar
-        </a>
-        </button>
+     <button type="submit" id="botao-cadastrar">Cadastrar</button>
         <p id="mensagem-cadastro" role="status"></p>
             </form>
         </div>
@@ -50,7 +47,7 @@
                 <input type="email" placeholder="Email">
                 <input type="password" placeholder="Senha">
                 <a href="#">Esqueceu sua senha?</a>
-             <a style="color: #fff;" class="button" href="#">Entrar</a>
+             <button type="submit" id="botao-entrar" class="button">Entrar</button>
             </form>
         </div>
         <div class="toggle-container">
@@ -69,7 +66,7 @@
         </div>
     </div>
 
-    <script src="/JS/index.js"></script>
+    <script src="../JS/index.js" defer></script>
 </body>
 
 </html>

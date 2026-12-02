@@ -1,117 +1,15 @@
 <!DOCTYPE html>
-<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>MKG Sports</title><meta name="description" content="">
-<meta property="og:type" content="product"><meta property="og:title" content=""><meta property="og:description" content=""><meta property="og:image" content="">
-<link rel="icon" href="assets/icons/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="css/style.css"><link rel="stylesheet" href="css/responsive.css"><link rel="stylesheet" href="css/animations.css">
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MKG Sports | Produto</title>
+  <link rel="stylesheet" href="../../Site-MKG%20Sports/CSS/sitePW.css">
+  <link rel="stylesheet" href="../../Site-MKG%20Sports/CSS/produto.css">
 </head>
-
 <body>
-<a class="skip" href="#produto">Ir para o produto</a>
-
-<header class="top"><div class="wrap bar">
-
-<button class="icon-btn menu-btn" id="menuBtn" aria-label="Abrir menu" aria-expanded="false" aria-controls="mainNav">☰</button>
-
-<a class="logo" href="#" aria-label="MKG Sports - topo">MKG<span>SPORTS</span></a>
-
-<form class="search" id="searchForm" role="search">
-    <label for="q" class="sr">Pesquisar</label>
-    <input id="q" type="search" placeholder="O que você procura?" autocomplete="off" maxlength="80">
-    <button aria-label="Buscar"></button></form>
-
-<button class="hbtn" id="cepBtn">
-    <span aria-hidden="true">📍</span>
-    <span id="cepLabel">Informe seu CEP</span>
-</button>
-
-<button class="hbtn" id="loginBtn">
-    <span aria-hidden="true">👤</span>
-    <span>Entrar / Cadastrar</span>
-</button>
-
-<button class="icon-btn" id="favBtn" aria-label="Favoritos">
-    <span aria-hidden="true">♡</span>
-    <b class="badge" id="favCount" hidden>0</b>
-</button>
-
-<button class="icon-btn" id="cartBtn" aria-label="Carrinho">
-    <span aria-hidden="true">🛒</span>
-    <b class="badge" id="cartCount" hidden>0</b>
-</button>
-
-<button class="icon-btn" id="a11yBtn" aria-label="Acessibilidade">
-    <span aria-hidden="true">♿</span>
-</button>
-
-</div><nav class="nav" id="mainNav" aria-label="Categorias">
-    <ul class="wrap" id="navList"></ul>
-</nav>
-</header>
-
-<main id="produto"><div class="wrap product">
-<section class="gallery" aria-label="Imagens do produto">
-    <div class="g-wrap"><div class="g-grid" id="gGrid"></div>
-    <button class="more" id="moreImgs" type="button">Mais imagens</button>
-</div><div class="thumbs" id="thumbs"></div></section>
-
-<section class="info" aria-labelledby="pName">
-<p class="brand" id="pBrand"></p>
-<h1 id="pName"></h1>
-
-<p class="sku"><span id="pSku"></span>
-    <button class="link" id="copySku" type="button">Copiar código</button></p>
-
-<p class="rating" id="pRating" hidden></p>
-<div class="prices"><s id="pOrig"></s>
-    <span class="off" id="pOff"></span>
-    <strong id="pPrice"></strong><p id="pInst"></p></div>
-
-<p class="stock" id="pStock"></p>
-<fieldset id="colorSet"><legend>Cor: <b id="colorName"></b>
-</legend><div class="colors" id="colors"></div>
-</fieldset>
-
-<fieldset id="sizeSet"><legend>Tamanho: <b id="sizeName">selecione</b></legend>
-    <div class="sizes" id="sizes"></div><p class="err" id="sizeErr" role="alert" hidden>Selecione um tamanho para continuar.</p></fieldset>
-<p><a href="#relatedSec" id="similar">Não encontrou seu tamanho? Confira produtos similares</a></p>
-
-<div class="row"><button class="ghost" id="fitBtn" type="button">Provador virtual</button>
-    <button class="ghost" id="chartBtn" type="button">Tabela de medidas</button></div>
-
-<button class="btn buy" id="buyNow" type="button">Comprar agora</button>
-
-<button class="btn add" id="addCart" type="button">Adicionar ao carrinho</button>
-
-<button class="ghost wide" id="favToggle" type="button" aria-pressed="false">♡ Favoritar</button>
-</section></div>
-
-<div class="wrap details">
-<details open id="dDesc"><summary>Descrição</summary><div id="descBody"></div></details>
-
-<details id="dSpecs"><summary>Especificações</summary><dl id="specBody"></dl></details>
-
-<details id="dInfo"><summary>Informações adicionais</summary><div id="infoBody"></div></details>
-
-<section id="relatedSec" hidden><h2>Produtos relacionados</h2><div class="related" id="related"></div></section>
-</div></main>
-
-<footer class="foot"><div class="wrap">© MKG Sports — página de demonstração. Pagamento, login, frete e envio de dados exigem integração externa.</div></footer>
-
-<div class="modal" id="modal" hidden><div class="m-box" role="dialog" aria-modal="true" aria-labelledby="mTitle"><header>
-    <h2 id="mTitle"></h2><button class="icon-btn" data-close aria-label="Fechar">✕</button></header><div id="mBody"></div></div></div>
-
-<div class="overlay" id="overlay" hidden></div>
-
-<aside class="drawer" id="cart" aria-label="Carrinho de compras" aria-hidden="true"><header>
-    <h2>Meu carrinho</h2><button class="icon-btn" id="cartClose" aria-label="Fechar carrinho">✕</button>
-</header>
-<div id="cartBody"></div>
-</aside>
-
-<div id="toasts" aria-live="polite"></div>
-<button id="toTop" aria-label="Voltar ao topo" hidden>↑</button>
-
-<script src="js/product-data.js" defer></script><script src="js/modals.js" defer></script><script src="js/interactions.js" defer></script><script src="js/gallery.js" defer></script><script src="js/cart.js" defer></script><script src="js/product.js" defer></script><script src="js/main.js" defer></script>
+  <div id="produto-detalhe"></div>
+  <script src="js/product-data.js" defer></script>
+  <script src="../../Site-MKG%20Sports/JS/produto.js" defer></script>
 </body>
 </html>

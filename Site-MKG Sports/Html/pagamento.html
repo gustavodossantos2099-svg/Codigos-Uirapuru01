@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MKG Sports | Pagamento</title>
+  <link rel="stylesheet" href="../CSS/carrinho.css">
+  <link rel="stylesheet" href="../CSS/entrega.css">
+</head>
+<body>
+  <header>
+    <div class="logo">MKG Sports</div>
+    <div class="etapas">
+      <a href="carrinho.html">Carrinho</a>
+      <a href="entrega.html">Entrega</a>
+      <span class="ativa">Pagamento</span>
+      <span>Confirmação</span>
+    </div>
+    <div>Ambiente 100% Seguro</div>
+  </header>
+
+  <main>
+    <section class="esquerda">
+      <div class="cartao">
+        <h2>Forma de pagamento</h2>
+        <form id="pagamento">
+          <label class="opcao">
+            <input type="radio" name="pagamento" value="pix" checked>
+            <span class="texto"><strong>Pix</strong><br><small>Pagamento aprovado imediatamente</small></span>
+            <span class="valor gratis">5% de desconto</span>
+          </label>
+          <label class="opcao">
+            <input type="radio" name="pagamento" value="cartao">
+            <span class="texto"><strong>Cartão de crédito</strong><br><small>Até 6x sem juros</small></span>
+          </label>
+          <div class="campo-form grande">
+            <label for="cartao">Número do cartão</label>
+            <input id="cartao" type="text" inputmode="numeric" placeholder="0000 0000 0000 0000">
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <aside class="direita">
+      <div class="resumo">
+        <h2>Resumo do pedido</h2>
+        <div id="resumo-pagamento"></div>
+        <a id="finalizar" class="continuar" href="confirmacao.html">Finalizar pedido</a>
+      </div>
+      <a class="buscar" href="entrega.html">Voltar à entrega</a>
+    </aside>
+  </main>
+
+  <script src="../JS/pagamento.js" defer></script>
+</body>
+</html>
